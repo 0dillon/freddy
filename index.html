@@ -11,24 +11,38 @@
   <style>
     :root {
       --u: min(calc(100vw / 1440), 1.333px);
-      --paper: #dadada;
-      --card-light: #d6d6d6;
-      --ink: #111111;
-      --ink-soft: #2e2e2e;
-      --ink-muted: #585858;
-      --black: #000000;
-      --surface-dark: #0b0b0b;
-      --surface-card: #161616;
-      --surface-elevated: #202020;
-      --light: #f4f4f4;
+      /* Hero Pearl-Alabaster & Royal Navy Palette (matched to logo & studio portrait) */
+      --paper: #eaecef;
+      --card-light: #eef1f6;
+      --ink: #091b3a;
+      --ink-soft: #263959;
+      --ink-muted: #536582;
+
+      /* Deep Royal Navy Dark Sections */
+      --navy-deep: #061329;
+      --surface-dark: #0a1b38;
+      --surface-card: #10254a;
+      --surface-elevated: #15305e;
+
+      /* Metallic Gold Accents */
+      --gold: #b58524;
+      --gold-bright: #dfb14b;
+      --gold-hover: #ecc367;
+      --gold-border: rgba(223, 177, 75, 0.34);
+
+      /* Light Text & Hairlines */
+      --light: #f5f7fb;
       --white: #ffffff;
-      --muted: #6f6f6f;
-      --muted-soft: #a3a3a3;
-      --hairline: rgba(255, 255, 255, 0.16);
-      --hairline-strong: rgba(255, 255, 255, 0.28);
-      --hairline-subtle: rgba(255, 255, 255, 0.1);
-      --glass-dark: rgba(14, 14, 14, 0.72);
-      --glass-tile: rgba(255, 255, 255, 0.08);
+      --muted: #6e83a6;
+      --muted-soft: #a4b5d0;
+      --hairline: rgba(206, 222, 248, 0.14);
+      --hairline-strong: rgba(206, 222, 248, 0.26);
+      --hairline-subtle: rgba(206, 222, 248, 0.09);
+
+      /* Glass Surfaces */
+      --glass-navy: rgba(8, 23, 49, 0.78);
+      --glass-tile: rgba(223, 177, 75, 0.09);
+
       --font-ui: "Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --font-display: "Archivo", "Inter Tight", sans-serif;
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -43,7 +57,7 @@
     html {
       scroll-behavior: smooth;
       overflow-x: clip;
-      background-color: var(--black);
+      background-color: var(--navy-deep);
       color: var(--light);
       font-family: var(--font-ui);
       -webkit-font-smoothing: antialiased;
@@ -52,7 +66,7 @@
 
     body {
       overflow-x: clip;
-      background-color: var(--black);
+      background-color: var(--navy-deep);
       color: var(--light);
       font-family: var(--font-ui);
       line-height: 1.45;
@@ -74,7 +88,7 @@
     }
 
     :focus-visible {
-      outline: 2px solid var(--light);
+      outline: 2px solid var(--gold-bright);
       outline-offset: 2px;
     }
 
@@ -98,7 +112,7 @@
       margin: 0 auto;
     }
 
-    /* Center studio portrait */
+    /* Centerpiece Full-Color Studio Portrait */
     .hero-photo-wrap {
       position: absolute;
       left: calc(357 * var(--u));
@@ -147,15 +161,16 @@
       height: calc(48 * var(--u));
       padding: calc(4 * var(--u));
       background-color: var(--white);
+      border: 1px solid rgba(9, 27, 58, 0.08);
       border-radius: 999px;
-      box-shadow: 0 calc(2 * var(--u)) calc(12 * var(--u)) rgba(17, 17, 17, 0.06);
+      box-shadow: 0 calc(4 * var(--u)) calc(18 * var(--u)) rgba(9, 27, 58, 0.07);
     }
 
     .nav-slider {
       position: absolute;
       top: calc(4 * var(--u));
       left: 0;
-      height: calc(40 * var(--u));
+      height: calc(38 * var(--u));
       border-radius: 999px;
       background-color: var(--ink);
       z-index: 0;
@@ -170,7 +185,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      height: calc(40 * var(--u));
+      height: calc(38 * var(--u));
       padding: 0 calc(20 * var(--u));
       font-size: calc(14 * var(--u));
       font-weight: 500;
@@ -186,7 +201,7 @@
       color: var(--light);
     }
 
-    /* Top-right Brand Mark & Single Header Action */
+    /* Top-right Brand Mark & Header Action */
     .hero-top-right {
       position: absolute;
       right: calc(57 * var(--u));
@@ -204,8 +219,8 @@
     }
 
     .hero-brand-logo-wrap {
-      width: calc(40 * var(--u));
-      height: calc(40 * var(--u));
+      width: calc(42 * var(--u));
+      height: calc(42 * var(--u));
       background-color: var(--paper);
       display: flex;
       align-items: center;
@@ -237,7 +252,7 @@
       gap: calc(8 * var(--u));
       background-color: var(--ink);
       color: var(--light);
-      border: 1px solid transparent;
+      border: 1px solid rgba(223, 177, 75, 0.35);
       border-radius: 999px;
       font-size: calc(14 * var(--u));
       font-weight: 500;
@@ -248,12 +263,13 @@
 
     .btn-contact:hover {
       transform: translateY(-1px);
-      background-color: var(--surface-elevated);
+      background-color: var(--surface-card);
     }
 
     .btn-contact .arrow-icon {
       width: calc(13 * var(--u));
       height: calc(13 * var(--u));
+      color: var(--gold-bright);
       flex-shrink: 0;
     }
 
@@ -296,7 +312,7 @@
       font-weight: 500;
       line-height: 1.5;
       color: var(--ink-soft);
-      max-width: calc(340 * var(--u));
+      max-width: calc(348 * var(--u));
     }
 
     .hero-actions {
@@ -315,7 +331,7 @@
       padding: 0 calc(24 * var(--u));
       background-color: var(--ink);
       color: var(--light);
-      border: 1px solid transparent;
+      border: 1px solid rgba(223, 177, 75, 0.35);
       border-radius: 999px;
       font-size: calc(14 * var(--u));
       font-weight: 500;
@@ -326,12 +342,13 @@
 
     .btn-book-hero:hover {
       transform: translateY(-1px);
-      background-color: var(--surface-elevated);
+      background-color: var(--surface-card);
     }
 
     .btn-book-hero .arrow-icon {
       width: calc(13 * var(--u));
       height: calc(13 * var(--u));
+      color: var(--gold-bright);
     }
 
     .hero-secondary-link {
@@ -339,17 +356,16 @@
       font-weight: 600;
       color: var(--ink);
       padding-bottom: 2px;
-      border-bottom: 1px solid rgba(17, 17, 17, 0.35);
-      transition: border-color 0.2s var(--ease-out), opacity 0.2s var(--ease-out);
+      border-bottom: 1.5px solid var(--gold);
+      transition: opacity 0.2s var(--ease-out), color 0.2s var(--ease-out);
       white-space: nowrap;
     }
 
     .hero-secondary-link:hover {
-      border-bottom-color: var(--ink);
-      opacity: 0.75;
+      color: var(--gold);
     }
 
-    /* Brand Plate over lower suit chest */
+    /* Royal Navy Frosted Glass Brand Plate over lower suit chest */
     .brand-plate {
       position: absolute;
       left: 50%;
@@ -362,12 +378,13 @@
       align-items: center;
       justify-content: space-between;
       padding: 0 calc(22 * var(--u));
-      background-color: var(--glass-dark);
+      background-color: var(--glass-navy);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid var(--gold-border);
       border-radius: calc(10 * var(--u));
       color: var(--light);
+      box-shadow: 0 calc(12 * var(--u)) calc(32 * var(--u)) rgba(6, 19, 41, 0.28);
     }
 
     .brand-plate-left {
@@ -394,13 +411,13 @@
 
     .plate-sub {
       font-size: calc(10.5 * var(--u));
-      font-weight: 500;
+      font-weight: 600;
       letter-spacing: 0.09em;
       text-transform: uppercase;
-      color: rgba(244, 244, 244, 0.68);
+      color: var(--gold-bright);
     }
 
-    /* Single Bottom-Right Anchor Card — Core Pathways */
+    /* Single Bottom-Right Anchor Card — Royal Navy with Gold Accent */
     .hero-pathway-card {
       position: absolute;
       right: calc(57 * var(--u));
@@ -410,10 +427,13 @@
       padding: calc(22 * var(--u));
       border-radius: calc(12 * var(--u));
       background-color: var(--ink);
+      border: 1px solid var(--hairline);
+      border-top: 2.5px solid var(--gold-bright);
       color: var(--light);
       display: flex;
       flex-direction: column;
       gap: calc(16 * var(--u));
+      box-shadow: 0 calc(16 * var(--u)) calc(40 * var(--u)) rgba(9, 27, 58, 0.2);
     }
 
     .pathway-card-head {
@@ -421,7 +441,7 @@
       align-items: baseline;
       justify-content: space-between;
       padding-bottom: calc(12 * var(--u));
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      border-bottom: 1px solid var(--hairline);
     }
 
     .pathway-card-title {
@@ -432,7 +452,8 @@
 
     .pathway-card-count {
       font-size: calc(12 * var(--u));
-      color: var(--muted-soft);
+      font-weight: 500;
+      color: var(--gold-bright);
     }
 
     .pathway-list {
@@ -465,8 +486,8 @@
       justify-content: space-between;
       padding: calc(11 * var(--u)) calc(14 * var(--u));
       border-radius: calc(7 * var(--u));
-      background-color: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background-color: rgba(223, 177, 75, 0.12);
+      border: 1px solid var(--gold-border);
       color: var(--light);
       font-size: calc(13 * var(--u));
       font-weight: 500;
@@ -475,13 +496,14 @@
     }
 
     .pathway-card-cta:hover {
-      background-color: rgba(255, 255, 255, 0.15);
-      border-color: rgba(255, 255, 255, 0.3);
+      background-color: rgba(223, 177, 75, 0.22);
+      border-color: var(--gold-bright);
     }
 
     .pathway-card-cta svg {
       width: calc(13 * var(--u));
       height: calc(13 * var(--u));
+      color: var(--gold-bright);
       transition: transform 0.28s var(--ease-out);
     }
 
@@ -489,11 +511,11 @@
       transform: rotate(45deg);
     }
 
-    /* ==================== BLACK BAR (111u) ==================== */
+    /* ==================== TICKER BAR (111u) ==================== */
     .black-bar {
       width: 100%;
       height: calc(111 * var(--u));
-      background-color: var(--black);
+      background-color: var(--navy-deep);
       border-bottom: 1px solid var(--hairline);
       display: flex;
       align-items: center;
@@ -519,7 +541,7 @@
     }
 
     .bar-muted {
-      color: var(--muted);
+      color: var(--gold-bright);
     }
 
     .bar-scroll-btn {
@@ -539,8 +561,8 @@
       width: calc(28 * var(--u));
       height: calc(28 * var(--u));
       border-radius: 50%;
-      background-color: var(--light);
-      color: var(--ink);
+      background-color: var(--gold-bright);
+      color: var(--navy-deep);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -558,12 +580,12 @@
 
     .bar-right {
       text-align: right;
-      color: var(--muted);
+      color: var(--muted-soft);
     }
 
     /* ==================== MISSION STATEMENT (SCROLL WORD FILL) ==================== */
     .statement-section {
-      background-color: var(--black);
+      background-color: var(--navy-deep);
       padding: calc(170 * var(--u)) 0 calc(200 * var(--u));
     }
 
@@ -601,12 +623,12 @@
     }
 
     .statement-sub .sub-muted {
-      color: var(--muted);
+      color: var(--gold-bright);
     }
 
     /* ==================== SERVICES SECTION (ALL 9 SERVICES) ==================== */
     .services-section {
-      background-color: var(--black);
+      background-color: var(--navy-deep);
       padding: 0 0 calc(150 * var(--u));
     }
 
@@ -665,14 +687,15 @@
     }
 
     .filter-btn:hover {
-      border-color: var(--hairline-strong);
+      border-color: var(--gold-border);
       color: var(--light);
     }
 
     .filter-btn.is-active {
-      background-color: var(--light);
-      border-color: var(--light);
-      color: var(--ink);
+      background-color: var(--gold-bright);
+      border-color: var(--gold-bright);
+      color: var(--navy-deep);
+      font-weight: 600;
     }
 
     .services-grid {
@@ -695,12 +718,12 @@
 
     .service-card:hover {
       transform: translateY(calc(-4 * var(--u)));
-      border-color: var(--hairline-strong);
+      border-color: var(--gold-border);
       background-color: var(--surface-card);
     }
 
     .service-card--highlight {
-      border-color: var(--hairline-strong);
+      border-color: var(--gold-border);
       background-color: var(--surface-card);
     }
 
@@ -719,9 +742,9 @@
 
     .service-num {
       font-family: var(--font-display);
-      font-variation-settings: "wdth" 110, "wght" 580;
-      font-size: calc(13 * var(--u));
-      color: var(--muted);
+      font-variation-settings: "wdth" 110, "wght" 600;
+      font-size: calc(13.5 * var(--u));
+      color: var(--gold-bright);
     }
 
     .service-cat {
@@ -761,8 +784,9 @@
       left: 0;
       top: calc(8 * var(--u));
       width: calc(5 * var(--u));
-      height: 1px;
-      background-color: var(--muted);
+      height: 1.5px;
+      background-color: var(--gold-bright);
+      opacity: 0.7;
     }
 
     .service-action {
@@ -772,7 +796,7 @@
       align-self: flex-start;
       padding: calc(8 * var(--u)) calc(14 * var(--u));
       border-radius: 999px;
-      border: 1px solid var(--hairline);
+      border: 1px solid var(--hairline-strong);
       background-color: transparent;
       color: var(--light);
       font-size: calc(13 * var(--u));
@@ -782,9 +806,9 @@
     }
 
     .service-action:hover {
-      background-color: var(--light);
-      border-color: var(--light);
-      color: var(--ink);
+      background-color: var(--gold-bright);
+      border-color: var(--gold-bright);
+      color: var(--navy-deep);
       transform: translateY(-1px);
     }
 
@@ -793,9 +817,9 @@
       height: calc(12 * var(--u));
     }
 
-    /* ==================== BORDERED WHY CHOOSE US PANEL ==================== */
+    /* ==================== BORDERED WHY WORK WITH US PANEL ==================== */
     .trust-section {
-      background-color: var(--black);
+      background-color: var(--navy-deep);
       padding: 0 0 calc(140 * var(--u));
     }
 
@@ -812,7 +836,7 @@
       grid-template-columns: calc(396 * var(--u)) minmax(0, 1fr);
       gap: calc(42 * var(--u));
       align-items: center;
-      background-color: var(--black);
+      background-color: var(--surface-dark);
     }
 
     .trust-left {
@@ -842,11 +866,11 @@
       background-color: var(--glass-tile);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      border: 1px solid var(--gold-border);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--light);
+      color: var(--gold-bright);
       top: calc(-8 * var(--u));
       right: calc(-92 * var(--u));
       pointer-events: none;
@@ -888,7 +912,7 @@
       transform: translateY(calc(-6 * var(--u)));
     }
 
-    /* Card 1: Light Paper Brand Crest Card */
+    /* Card 1: Pearl Brand Crest Card (Official Navy/Gold logo blends seamlessly) */
     .trust-card--brand {
       background-color: var(--card-light);
       color: var(--ink);
@@ -918,11 +942,11 @@
       line-height: 1.44;
     }
 
-    /* Card 2: Dark Why Choose Us Pillars Card */
+    /* Card 2: Royal Navy Pillars Card */
     .trust-card--pillars {
       background-color: var(--surface-elevated);
       color: var(--light);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--gold-border);
     }
 
     .pillars-top {
@@ -940,7 +964,7 @@
       font-size: calc(36 * var(--u));
       line-height: 1;
       letter-spacing: -0.04em;
-      color: var(--light);
+      color: var(--gold-bright);
     }
 
     .pillars-label {
@@ -969,7 +993,7 @@
     .pillars-list span {
       font-family: var(--font-display);
       font-size: calc(11.5 * var(--u));
-      color: var(--muted-soft);
+      color: var(--gold-bright);
       flex-shrink: 0;
     }
 
@@ -1030,7 +1054,7 @@
 
     .review-card:hover {
       transform: translateY(calc(-4 * var(--u)));
-      border-color: var(--hairline-strong);
+      border-color: var(--gold-border);
     }
 
     .review-quote {
@@ -1057,8 +1081,8 @@
       height: calc(36 * var(--u));
       border-radius: 50%;
       background-color: var(--surface-elevated);
-      border: 1px solid var(--hairline);
-      color: var(--light);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-bright);
       font-size: calc(12 * var(--u));
       font-weight: 600;
       display: inline-flex;
@@ -1079,105 +1103,278 @@
       margin-top: calc(2 * var(--u));
     }
 
-    /* ==================== CTA & FOOTER ==================== */
-    .cta-section {
-      background-color: var(--black);
-      padding: 0 0 calc(88 * var(--u));
+    /* ==================== FULL VISIBLE CONTACT & CONSULTATION SECTION ==================== */
+    .contact-section {
+      background-color: var(--navy-deep);
+      padding: 0 0 calc(96 * var(--u));
+      scroll-margin-top: 24px;
     }
 
-    .cta-box {
+    .contact-panel {
       width: calc(1302 * var(--u));
       max-width: calc(100% - 32px);
       margin: 0 auto;
-      padding: calc(74 * var(--u)) calc(62 * var(--u));
-      border: 1px solid var(--hairline-strong);
+      padding: calc(64 * var(--u)) calc(58 * var(--u));
+      border: 1px solid var(--gold-border);
       border-radius: calc(14 * var(--u));
       background-color: var(--surface-dark);
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: calc(48 * var(--u));
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: calc(56 * var(--u));
+      align-items: start;
     }
 
-    .cta-copy-wrap {
-      max-width: calc(700 * var(--u));
+    .contact-eyebrow {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-variation-settings: "wdth" 112, "wght" 600;
+      font-size: calc(12.5 * var(--u));
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      margin-bottom: calc(16 * var(--u));
     }
 
-    .cta-heading {
-      font-size: calc(50 * var(--u));
+    .contact-heading {
+      font-size: calc(46 * var(--u));
       font-weight: 500;
       line-height: 1.06;
       letter-spacing: -0.032em;
       color: var(--light);
     }
 
-    .cta-sub {
+    .contact-sub {
       margin-top: calc(18 * var(--u));
-      font-size: calc(16.5 * var(--u));
-      line-height: 1.52;
+      font-size: calc(16 * var(--u));
+      line-height: 1.54;
       color: var(--muted-soft);
     }
 
-    .cta-actions {
+    .contact-details {
+      margin-top: calc(34 * var(--u));
+      border-top: 1px solid var(--hairline);
       display: flex;
-      align-items: center;
-      gap: calc(12 * var(--u));
-      flex-shrink: 0;
+      flex-direction: column;
     }
 
-    .btn-light-pill {
+    .contact-detail-row {
+      padding: calc(18 * var(--u)) 0;
+      border-bottom: 1px solid var(--hairline-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: calc(16 * var(--u));
+    }
+
+    .contact-detail-label {
+      font-size: calc(12.5 * var(--u));
+      font-weight: 500;
+      color: var(--muted-soft);
+      display: block;
+      margin-bottom: calc(3 * var(--u));
+    }
+
+    .contact-detail-value {
+      font-size: calc(17 * var(--u));
+      font-weight: 600;
+      color: var(--light);
+    }
+
+    .contact-detail-value--link:hover {
+      color: var(--gold-bright);
+    }
+
+    .btn-wa-direct {
+      margin-top: calc(28 * var(--u));
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: calc(9 * var(--u));
-      height: calc(52 * var(--u));
-      padding: 0 calc(28 * var(--u));
+      gap: calc(10 * var(--u));
+      height: calc(50 * var(--u));
+      padding: 0 calc(26 * var(--u));
       border-radius: 999px;
-      background-color: var(--light);
-      color: var(--ink);
-      border: 1px solid var(--light);
+      background-color: var(--gold-bright);
+      color: var(--navy-deep);
       font-size: calc(14.5 * var(--u));
       font-weight: 600;
-      cursor: pointer;
       white-space: nowrap;
       transition: transform 0.2s var(--ease-out), background-color 0.2s var(--ease-out);
     }
 
-    .btn-light-pill:hover {
+    .btn-wa-direct:hover {
       transform: translateY(-1px);
-      background-color: var(--white);
+      background-color: var(--gold-hover);
     }
 
-    .btn-light-pill svg {
+    .btn-wa-direct svg {
       width: calc(14 * var(--u));
       height: calc(14 * var(--u));
     }
 
-    .btn-ghost-pill {
+    /* Inline Visible Consultation Form Card */
+    .contact-form-card {
+      background-color: var(--surface-card);
+      border: 1px solid var(--hairline-strong);
+      border-radius: calc(12 * var(--u));
+      padding: calc(34 * var(--u));
+    }
+
+    .form-card-title {
+      font-size: calc(22 * var(--u));
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--light);
+    }
+
+    .form-card-sub {
+      margin-top: calc(4 * var(--u));
+      margin-bottom: calc(22 * var(--u));
+      font-size: calc(13.5 * var(--u));
+      color: var(--muted-soft);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: calc(14 * var(--u));
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: calc(6 * var(--u));
+      margin-bottom: calc(14 * var(--u));
+    }
+
+    .field--full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: calc(13 * var(--u));
+      font-weight: 500;
+      color: var(--muted-soft);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: calc(11 * var(--u)) calc(14 * var(--u));
+      border-radius: calc(8 * var(--u));
+      border: 1px solid var(--hairline-strong);
+      background-color: var(--surface-dark);
+      color: var(--light);
+      font-size: calc(14.5 * var(--u));
+      transition: border-color 0.2s var(--ease-out);
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--gold-bright);
+      outline: none;
+    }
+
+    .field textarea {
+      resize: vertical;
+      min-height: calc(96 * var(--u));
+    }
+
+    .form-submit {
+      width: 100%;
+      height: calc(50 * var(--u));
+      border-radius: 999px;
+      border: none;
+      background-color: var(--gold-bright);
+      color: var(--navy-deep);
+      font-size: calc(15 * var(--u));
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: calc(4 * var(--u));
+      transition: transform 0.2s var(--ease-out), background-color 0.2s var(--ease-out);
+    }
+
+    .form-submit:hover {
+      transform: translateY(-1px);
+      background-color: var(--gold-hover);
+    }
+
+    .form-success {
+      display: none;
+    }
+
+    .form-success.is-visible {
+      display: block;
+    }
+
+    .consult-form.is-hidden {
+      display: none;
+    }
+
+    .success-box {
+      padding: calc(20 * var(--u));
+      border-radius: calc(10 * var(--u));
+      border: 1px solid var(--gold-border);
+      background-color: var(--surface-dark);
+      margin-bottom: calc(18 * var(--u));
+    }
+
+    .success-title {
+      font-size: calc(18 * var(--u));
+      font-weight: 600;
+      margin-bottom: calc(6 * var(--u));
+      color: var(--gold-bright);
+    }
+
+    .success-text {
+      font-size: calc(14 * var(--u));
+      line-height: 1.5;
+      color: var(--muted-soft);
+    }
+
+    .success-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: calc(10 * var(--u));
+    }
+
+    .btn-wa-confirm {
+      flex: 1;
+      min-width: 180px;
+      height: calc(46 * var(--u));
+      border-radius: 999px;
+      background-color: var(--gold-bright);
+      color: var(--navy-deep);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      height: calc(52 * var(--u));
-      padding: 0 calc(24 * var(--u));
+      gap: 8px;
+      font-size: calc(14 * var(--u));
+      font-weight: 600;
+      padding: 0 18px;
+    }
+
+    .btn-copy-summary {
+      height: calc(46 * var(--u));
+      padding: 0 18px;
       border-radius: 999px;
+      border: 1px solid var(--hairline-strong);
       background-color: transparent;
       color: var(--light);
-      border: 1px solid var(--hairline-strong);
-      font-size: calc(14.5 * var(--u));
+      font-size: calc(14 * var(--u));
       font-weight: 500;
-      white-space: nowrap;
       cursor: pointer;
-      transition: transform 0.2s var(--ease-out), border-color 0.2s var(--ease-out), background-color 0.2s var(--ease-out);
     }
 
-    .btn-ghost-pill:hover {
-      transform: translateY(-1px);
-      background-color: rgba(255, 255, 255, 0.08);
-      border-color: var(--light);
+    .btn-copy-summary:hover {
+      border-color: var(--gold-bright);
+      color: var(--gold-bright);
     }
 
+    /* ==================== FOOTER ==================== */
     .site-footer {
-      background-color: var(--black);
+      background-color: var(--navy-deep);
       border-top: 1px solid var(--hairline);
       padding: calc(44 * var(--u)) 0 calc(56 * var(--u));
     }
@@ -1225,7 +1422,7 @@
 
     .footer-tagline {
       font-size: calc(13 * var(--u));
-      color: var(--muted-soft);
+      color: var(--gold-bright);
       margin-top: calc(2 * var(--u));
     }
 
@@ -1238,250 +1435,23 @@
     }
 
     .footer-links a:hover {
-      color: var(--light);
+      color: var(--gold-bright);
     }
 
     .footer-copy {
       font-size: calc(13 * var(--u));
       color: var(--muted);
+      text-align: right;
     }
 
-    /* ==================== CONSULTATION MODAL ==================== */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background-color: rgba(0, 0, 0, 0.78);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s var(--ease-out);
-    }
-
-    .modal-backdrop.is-open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .modal-dialog {
-      width: 100%;
-      max-width: 560px;
-      max-height: 92vh;
-      overflow-y: auto;
-      background-color: var(--surface-dark);
-      border: 1px solid var(--hairline-strong);
-      border-radius: 14px;
-      padding: 32px;
-      color: var(--light);
-      transform: translateY(14px);
-      transition: transform 0.28s var(--ease-out);
-    }
-
-    .modal-backdrop.is-open .modal-dialog {
-      transform: translateY(0);
-    }
-
-    .modal-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 16px;
-      padding-bottom: 20px;
-      margin-bottom: 24px;
-      border-bottom: 1px solid var(--hairline);
-    }
-
-    .modal-brand-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .modal-logo {
-      width: 44px;
-      height: 44px;
-      border-radius: 8px;
-      background-color: var(--card-light);
-      padding: 3px;
-      flex-shrink: 0;
-    }
-
-    .modal-logo img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      mix-blend-mode: multiply;
-    }
-
-    .modal-title {
-      font-size: 22px;
-      font-weight: 500;
-      letter-spacing: -0.02em;
-      color: var(--light);
-    }
-
-    .modal-sub {
-      font-size: 13.5px;
+    .footer-copy a {
       color: var(--muted-soft);
-      margin-top: 2px;
-    }
-
-    .modal-close {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 1px solid var(--hairline);
-      background-color: transparent;
-      color: var(--light);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: background-color 0.2s var(--ease-out);
-    }
-
-    .modal-close:hover {
-      background-color: rgba(255, 255, 255, 0.12);
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-bottom: 14px;
-    }
-
-    .field--full {
-      grid-column: 1 / -1;
-    }
-
-    .field label {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--muted-soft);
-    }
-
-    .field input,
-    .field select,
-    .field textarea {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 8px;
-      border: 1px solid var(--hairline);
-      background-color: var(--surface-card);
-      color: var(--light);
-      font-size: 14.5px;
-      transition: border-color 0.2s var(--ease-out);
-    }
-
-    .field input:focus,
-    .field select:focus,
-    .field textarea:focus {
-      border-color: var(--light);
-      outline: none;
-    }
-
-    .field textarea {
-      resize: vertical;
-      min-height: 92px;
-    }
-
-    .modal-submit {
-      width: 100%;
-      height: 48px;
-      border-radius: 999px;
-      border: none;
-      background-color: var(--light);
-      color: var(--ink);
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      margin-top: 6px;
-      transition: transform 0.2s var(--ease-out), background-color 0.2s var(--ease-out);
-    }
-
-    .modal-submit:hover {
-      transform: translateY(-1px);
-      background-color: var(--white);
-    }
-
-    .modal-success {
-      display: none;
-    }
-
-    .modal-success.is-visible {
       display: block;
+      margin-bottom: calc(3 * var(--u));
     }
 
-    .modal-form.is-hidden {
-      display: none;
-    }
-
-    .success-box {
-      padding: 20px;
-      border-radius: 10px;
-      border: 1px solid var(--hairline);
-      background-color: var(--surface-card);
-      margin-bottom: 18px;
-    }
-
-    .success-title {
-      font-size: 18px;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: var(--light);
-    }
-
-    .success-text {
-      font-size: 14px;
-      line-height: 1.5;
-      color: var(--muted-soft);
-    }
-
-    .success-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .btn-wa {
-      flex: 1;
-      min-width: 180px;
-      height: 46px;
-      border-radius: 999px;
-      background-color: var(--light);
-      color: var(--ink);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      font-size: 14px;
-      font-weight: 600;
-      padding: 0 18px;
-    }
-
-    .btn-copy-summary {
-      height: 46px;
-      padding: 0 18px;
-      border-radius: 999px;
-      border: 1px solid var(--hairline-strong);
-      background-color: transparent;
-      color: var(--light);
-      font-size: 14px;
-      font-weight: 500;
-      cursor: pointer;
+    .footer-copy a:hover {
+      color: var(--gold-bright);
     }
 
     /* ==================== PHONE (<= 760px) ==================== */
@@ -1513,12 +1483,12 @@
 
       .nav-slider {
         top: calc(3 * var(--u));
-        height: calc(34 * var(--u));
+        height: calc(32 * var(--u));
       }
 
       .nav-link {
-        height: calc(34 * var(--u));
-        padding: 0 calc(12 * var(--u));
+        height: calc(32 * var(--u));
+        padding: 0 calc(11 * var(--u));
         font-size: calc(12 * var(--u));
       }
 
@@ -1556,8 +1526,8 @@
       }
 
       .hero-title {
-        font-size: calc(56 * var(--u));
-        line-height: 0.88;
+        font-size: calc(52 * var(--u));
+        line-height: 0.89;
       }
 
       .hero-lead {
@@ -1624,7 +1594,7 @@
       .trust-panel,
       .section-shell,
       .reviews-block,
-      .cta-box,
+      .contact-panel,
       .footer-inner,
       .black-bar-inner {
         width: calc(354 * var(--u));
@@ -1770,34 +1740,34 @@
         font-size: calc(15 * var(--u));
       }
 
-      .cta-section {
-        padding-bottom: calc(60 * var(--u));
+      .contact-section {
+        padding-bottom: calc(64 * var(--u));
       }
 
-      .cta-box {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: calc(32 * var(--u)) calc(22 * var(--u));
-        gap: calc(24 * var(--u));
+      .contact-panel {
+        grid-template-columns: 1fr;
+        padding: calc(28 * var(--u)) calc(20 * var(--u));
+        gap: calc(28 * var(--u));
       }
 
-      .cta-heading {
-        font-size: calc(32 * var(--u));
+      .contact-heading {
+        font-size: calc(30 * var(--u));
       }
 
-      .cta-sub {
-        font-size: calc(15 * var(--u));
+      .contact-sub {
+        font-size: calc(14.5 * var(--u));
       }
 
-      .cta-actions {
+      .btn-wa-direct {
         width: 100%;
-        flex-direction: column;
       }
 
-      .btn-light-pill,
-      .btn-ghost-pill {
-        width: 100%;
-        height: calc(48 * var(--u));
+      .contact-form-card {
+        padding: calc(22 * var(--u));
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
       }
 
       .footer-inner {
@@ -1811,8 +1781,8 @@
         gap: calc(16 * var(--u));
       }
 
-      .form-grid {
-        grid-template-columns: 1fr;
+      .footer-copy {
+        text-align: left;
       }
     }
 
@@ -1847,9 +1817,9 @@
         <nav class="nav-pill" aria-label="Primary navigation">
           <span class="nav-slider" aria-hidden="true"></span>
           <a href="#home" class="nav-link is-active" data-nav="home">Home</a>
-          <a href="#about" class="nav-link" data-nav="about">Mission</a>
           <a href="#services" class="nav-link" data-nav="services">Services</a>
           <a href="#reviews" class="nav-link" data-nav="reviews">Reviews</a>
+          <a href="#contact" class="nav-link" data-nav="contact">Contact</a>
         </nav>
       </div>
 
@@ -1857,17 +1827,17 @@
       <div class="hero-top-right" data-hero-rise>
         <div class="hero-brand-lockup">
           <div class="hero-brand-logo-wrap">
-            <img src="./assets/logo.jpg" alt="Freddie Exceptional Consultancy" class="hero-brand-logo" width="40" height="40" />
+            <img src="./assets/logo.jpg" alt="Freddie Exceptional Consultancy" class="hero-brand-logo" width="42" height="42" />
           </div>
           <span class="hero-brand-name">Freddie Exceptional</span>
         </div>
 
-        <button type="button" class="btn-contact" data-open-modal="General Consultation" aria-label="Book a Call">
+        <a href="#contact" class="btn-contact" data-select-service="General Consultation" aria-label="Book a Call">
           <span class="btn-contact-label">Book a Call</span>
           <svg class="arrow-icon" viewBox="0 0 14 14" fill="none" aria-hidden="true">
             <path d="M3 11L11 3M11 3H4.5M11 3V9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
-        </button>
+        </a>
       </div>
 
       <!-- Left Column: Clear 1-2-3 Visual Hierarchy -->
@@ -1880,17 +1850,17 @@
           We help engineers, researchers, academics, and founders qualify for global visas, publish research, and earn international recognition.
         </p>
         <div class="hero-actions" data-hero-rise>
-          <button type="button" class="btn-book-hero" data-open-modal="General Consultation">
+          <a href="#contact" class="btn-book-hero" data-select-service="General Consultation">
             <span>Book a Consultation</span>
             <svg class="arrow-icon" viewBox="0 0 14 14" fill="none" aria-hidden="true">
               <path d="M3 11L11 3M11 3H4.5M11 3V9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
-          </button>
+          </a>
           <a href="#services" class="hero-secondary-link">9 Services</a>
         </div>
       </div>
 
-      <!-- Centerpiece Founder Portrait + Subtle Chest Plate -->
+      <!-- Centerpiece Full-Color Studio Portrait + Navy/Gold Chest Plate -->
       <div class="hero-photo-stage-mobile">
         <div class="hero-photo-wrap" id="hero-photo-wrap">
           <img
@@ -1906,9 +1876,9 @@
         <div class="brand-plate" data-hero-rise>
           <div class="brand-plate-left">
             <svg class="plate-emblem" viewBox="0 0 36 30" fill="none" aria-hidden="true">
-              <path d="M4 5H17V9.5H9.5V13.5H15.5V17.5H9.5V25H4V5Z" fill="currentColor" />
-              <path d="M19.5 5H32V9.5H24.5V13.5H30.5V17.5H24.5V20.5H32V25H19.5V5Z" fill="currentColor" opacity="0.88" />
-              <path d="M2 23.5C10.5 15.5 21 10.5 34.5 9.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              <path d="M4 5H17V9.5H9.5V13.5H15.5V17.5H9.5V25H4V5Z" fill="#f5f7fb" />
+              <path d="M19.5 5H32V9.5H24.5V13.5H30.5V17.5H24.5V20.5H32V25H19.5V5Z" fill="#dfb14b" />
+              <path d="M2 23.5C10.5 15.5 21 10.5 34.5 9.5" stroke="#dfb14b" stroke-width="2" stroke-linecap="round" />
             </svg>
             <span class="plate-wordmark">FREDDIE</span>
           </div>
@@ -1928,18 +1898,18 @@
           <li>Global Talent <span>Visa Pathway Guidance</span></li>
           <li>IEEE &amp; BCS <span>Membership Support</span></li>
         </ul>
-        <button type="button" class="pathway-card-cta" data-open-modal="Immigration Consultation (EB-1A / EB-2 NIW / Global Talent)">
+        <a href="#contact" class="pathway-card-cta" data-select-service="Immigration Consultation (EB-1A / EB-2 NIW / Global Talent)">
           <span>Request Profile Assessment</span>
           <svg viewBox="0 0 14 14" fill="none" aria-hidden="true">
             <path d="M3 11L11 3M11 3H4.5M11 3V9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
-        </button>
+        </a>
       </aside>
     </div>
   </header>
 
   <main>
-    <!-- ==================== BLACK BAR (111u) ==================== -->
+    <!-- ==================== NAVY TICKER BAR (111u) ==================== -->
     <div class="black-bar">
       <div class="black-bar-inner">
         <div class="bar-left">FREDDIE <span class="bar-muted">EXCEPTIONAL</span></div>
@@ -2000,12 +1970,12 @@
                 <li>BCS Fellowship application support</li>
               </ul>
             </div>
-            <button type="button" class="service-action" data-open-modal="Professional Memberships (IEEE / BCS)">
+            <a href="#contact" class="service-action" data-select-service="Professional Memberships (IEEE / BCS)">
               <span>Inquire</span>
               <svg viewBox="0 0 12 12" fill="none" aria-hidden="true">
                 <path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
-            </button>
+            </a>
           </article>
 
           <!-- 02 -->
@@ -2022,12 +1992,12 @@
                 <li>Manuscript proofreading and formatting</li>
               </ul>
             </div>
-            <button type="button" class="service-action" data-open-modal="Academic Publications">
+            <a href="#contact" class="service-action" data-select-service="Academic Publications">
               <span>Inquire</span>
               <svg viewBox="0 0 12 12" fill="none" aria-hidden="true">
                 <path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
-            </button>
+            </a>
           </article>
 
           <!-- 03 -->
@@ -2044,12 +2014,12 @@
                 <li>Long-term recognition positioning</li>
               </ul>
             </div>
-            <button type="button" class="service-action" data-open-modal="Awards and Recognition">
+            <a href="#contact" class="service-action" data-select-service="Awards and Recognition">
               <span>Inquire</span>
               <svg viewBox="0 0 12 12" fill="none" aria-hidden="true">
                 <path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
-            </button>
+            </a>
           </article>
 
           <!-- 04 -->
@@ -2065,12 +2035,12 @@
                 <li>Research and reviewer profile development</li>
               </ul>
             </div>
-            <button type="button" class="service-action" data-open-modal="Peer Review Opportunities">
+            <a href="#contact" class="service-action" data-select-service="Peer Review Opportunities">
               <span>Inquire</span>
               <svg viewBox="0 0 12 12" fill="none" aria-hidden="true">
                 <path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
-            </button>
+            </a>
           </article>
 
           <!-- 05 -->
@@ -2087,12 +2057,12 @@
                 <li>Clear presentation of measurable research impact</li>
               </ul>
             </div>
-            <button type="button" class="service-action" data-open-modal="Google Scholar and Journal Citations">
+            <a href="#contact" class="service-action" data-select-service="Google Scholar and Journal Citations">
               <span>Inquire</span>
               <svg viewBox="0 0 12 12" fill="none" aria-hidden="true">
                 <path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
-            </button>
+            </a>
           </article>
 
           <!-- 06 -->
@@ -2109,12 +2079,12 @@
                 <li>Publication outreach across reputable media outlets</li>
               </ul>
             </div>
-            <button type="button" class="service-action" data-open-modal="Media Publications">
+            <a href="#contact" class="service-action" data-select-service="Media Publications">
               <span>Inquire</span>
               <svg viewBox="0 0 12 12" fill="none" aria-hidden="true">
                 <path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
-            </button>
+            </a>
           </article>
 
           <!-- 07 -->
@@ -2130,12 +2100,12 @@
                 <li>Intellectual property application guidance</li>
               </ul>
             </div>
-            <button type="button" class="service-action" data-open-modal="Patent Support">
+            <a href="#contact" class="service-action" data-select-service="Patent Support">
               <span>Inquire</span>
               <svg viewBox="0 0 12 12" fill="none" aria-hidden="true">
                 <path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
-            </button>
+            </a>
           </article>
 
           <!-- 08 -->
@@ -2153,12 +2123,12 @@
                 <li>Growing genuine stars, forks, and followers</li>
               </ul>
             </div>
-            <button type="button" class="service-action" data-open-modal="GitHub Project Promotion">
+            <a href="#contact" class="service-action" data-select-service="GitHub Project Promotion">
               <span>Inquire</span>
               <svg viewBox="0 0 12 12" fill="none" aria-hidden="true">
                 <path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
-            </button>
+            </a>
           </article>
 
           <!-- 09 -->
@@ -2176,18 +2146,18 @@
                 <li>Comprehensive immigration profile assessment</li>
               </ul>
             </div>
-            <button type="button" class="service-action" data-open-modal="Immigration Consultation (EB-1A / EB-2 NIW / Global Talent)">
+            <a href="#contact" class="service-action" data-select-service="Immigration Consultation (EB-1A / EB-2 NIW / Global Talent)">
               <span>Request Assessment</span>
               <svg viewBox="0 0 12 12" fill="none" aria-hidden="true">
                 <path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
-            </button>
+            </a>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ==================== BORDERED WHY CHOOSE US PANEL ==================== -->
+    <!-- ==================== BORDERED WHY WORK WITH US PANEL ==================== -->
     <section class="trust-section" id="reviews" aria-labelledby="trust-heading">
       <div class="trust-panel" id="trust-panel">
         <div class="trust-left">
@@ -2210,7 +2180,7 @@
         </div>
 
         <div class="trust-cards">
-          <!-- Card 1: Light Paper Official Crest Card -->
+          <!-- Card 1: Pearl Brand Crest Card -->
           <div class="trust-card trust-card--brand">
             <img
               src="./assets/logo.jpg"
@@ -2227,7 +2197,7 @@
             </div>
           </div>
 
-          <!-- Card 2: Dark Why Choose Us Pillars Card -->
+          <!-- Card 2: Royal Navy Why Choose Us Pillars Card -->
           <div class="trust-card trust-card--pillars" id="pillars-card">
             <div>
               <div class="pillars-top">
@@ -2324,23 +2294,108 @@
       </div>
     </section>
 
-    <!-- ==================== CALL TO ACTION ==================== -->
-    <section class="cta-section" id="contact" aria-labelledby="cta-heading">
-      <div class="cta-box">
-        <div class="cta-copy-wrap">
-          <h2 class="cta-heading" id="cta-heading">Ready to Take Your Professional Journey Further?</h2>
-          <p class="cta-sub">
-            Let’s review your achievements, career ambitions, and visa goals—and map out your next step together.
+    <!-- ==================== FULL VISIBLE CONTACT & CONSULTATION SECTION ==================== -->
+    <section class="contact-section" id="contact" aria-labelledby="contact-heading">
+      <div class="contact-panel">
+        <div>
+          <span class="contact-eyebrow">Contact &amp; Consultations</span>
+          <h2 class="contact-heading" id="contact-heading">
+            Ready to Take Your Professional Journey Further?
+          </h2>
+          <p class="contact-sub">
+            Reach out directly on WhatsApp or complete the consultation brief to review your achievements, career ambitions, and visa goals together.
           </p>
-        </div>
-        <div class="cta-actions">
-          <button type="button" class="btn-light-pill" data-open-modal="General Consultation">
-            <span>Book a Consultation</span>
+
+          <div class="contact-details">
+            <div class="contact-detail-row">
+              <div>
+                <span class="contact-detail-label">WhatsApp Direct</span>
+                <a href="https://wa.me/2349137573902" target="_blank" rel="noopener noreferrer" class="contact-detail-value contact-detail-value--link">
+                  +234 913 757 3902
+                </a>
+              </div>
+            </div>
+            <div class="contact-detail-row">
+              <div>
+                <span class="contact-detail-label">Consultation Format</span>
+                <span class="contact-detail-value">1:1 Global Remote Advisory</span>
+              </div>
+            </div>
+            <div class="contact-detail-row">
+              <div>
+                <span class="contact-detail-label">Availability</span>
+                <span class="contact-detail-value">Mon – Sat · Worldwide Clients</span>
+              </div>
+            </div>
+          </div>
+
+          <a
+            href="https://wa.me/2349137573902?text=Hello%20Freddie%20Exceptional%20Consultation%2C%20I%20would%20like%20to%20book%20a%20consultation."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-wa-direct"
+          >
+            <span>Chat Directly on WhatsApp</span>
             <svg viewBox="0 0 14 14" fill="none" aria-hidden="true">
               <path d="M3 11L11 3M11 3H4.5M11 3V9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
-          </button>
-          <a href="#services" class="btn-ghost-pill">Review Services</a>
+          </a>
+        </div>
+
+        <div class="contact-form-card">
+          <h3 class="form-card-title">Book a Consultation</h3>
+          <p class="form-card-sub">Fill in your details below to send a structured brief directly to Freddie.</p>
+
+          <form class="consult-form" id="consult-form">
+            <div class="form-grid">
+              <div class="field">
+                <label for="client-name">Full Name</label>
+                <input id="client-name" name="name" type="text" required placeholder="Your full name" />
+              </div>
+              <div class="field">
+                <label for="client-email">Email Address</label>
+                <input id="client-email" name="email" type="email" required placeholder="you@domain.com" />
+              </div>
+              <div class="field field--full">
+                <label for="client-service">Primary Service of Interest</label>
+                <select id="client-service" name="service" required>
+                  <option value="General Consultation">General Consultation &amp; Profile Review</option>
+                  <option value="Immigration Consultation (EB-1A / EB-2 NIW / Global Talent)">Immigration Consultation (EB-1A / EB-2 NIW / Global Talent)</option>
+                  <option value="Professional Memberships (IEEE / BCS)">Professional Memberships (IEEE Senior / BCS Fellowship)</option>
+                  <option value="Academic Publications">Academic Publications</option>
+                  <option value="Awards and Recognition">Awards &amp; Recognition</option>
+                  <option value="Peer Review Opportunities">Peer Review Opportunities</option>
+                  <option value="Google Scholar and Journal Citations">Google Scholar &amp; Citations</option>
+                  <option value="Media Publications">Media Publications</option>
+                  <option value="Patent Support">Patent Support</option>
+                  <option value="GitHub Project Promotion">GitHub Project Promotion</option>
+                </select>
+              </div>
+              <div class="field field--full">
+                <label for="client-role">Current Role &amp; Field</label>
+                <input id="client-role" name="role" type="text" placeholder="e.g., Senior Engineer, Academic Researcher, Founder" />
+              </div>
+              <div class="field field--full">
+                <label for="client-notes">Achievements, Career Ambitions &amp; Objectives</label>
+                <textarea id="client-notes" name="notes" required placeholder="Share your target timeline, visa pathway, publication goals, or portfolio priorities..."></textarea>
+              </div>
+            </div>
+            <button type="submit" class="form-submit">Prepare Consultation Request</button>
+          </form>
+
+          <div class="form-success" id="consult-success" aria-live="polite">
+            <div class="success-box">
+              <div class="success-title">Consultation Brief Ready</div>
+              <p class="success-text" id="success-preview"></p>
+            </div>
+            <div class="success-actions">
+              <a href="#" class="btn-wa-confirm" id="wa-send-link" target="_blank" rel="noopener noreferrer">
+                <span>Send on WhatsApp ↗</span>
+              </a>
+              <button type="button" class="btn-copy-summary" id="copy-summary-btn">Copy Brief</button>
+              <button type="button" class="btn-copy-summary" id="reset-form-btn">Edit</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -2367,78 +2422,12 @@
         <a href="#contact">Contact</a>
       </nav>
 
-      <div class="footer-copy">© 2026 Freddie Exceptional Consultation.</div>
+      <div class="footer-copy">
+        <a href="https://wa.me/2349137573902" target="_blank" rel="noopener noreferrer">WhatsApp: +234 913 757 3902</a>
+        <span>© 2026 Freddie Exceptional Consultation.</span>
+      </div>
     </div>
   </footer>
-
-  <!-- ==================== CONSULTATION BOOKING MODAL ==================== -->
-  <div class="modal-backdrop" id="consult-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
-    <div class="modal-dialog">
-      <div class="modal-head">
-        <div class="modal-brand-row">
-          <div class="modal-logo">
-            <img src="./assets/logo.jpg" alt="Freddie Exceptional Consultancy Logo" />
-          </div>
-          <div>
-            <h2 class="modal-title" id="modal-title">Book a Consultation</h2>
-            <p class="modal-sub">Share your background and goals to get started.</p>
-          </div>
-        </div>
-        <button type="button" class="modal-close" id="close-modal-btn" aria-label="Close consultation form">✕</button>
-      </div>
-
-      <form class="modal-form" id="consult-form">
-        <div class="form-grid">
-          <div class="field">
-            <label for="client-name">Full Name</label>
-            <input id="client-name" name="name" type="text" required placeholder="Your full name" />
-          </div>
-          <div class="field">
-            <label for="client-email">Email Address</label>
-            <input id="client-email" name="email" type="email" required placeholder="you@domain.com" />
-          </div>
-          <div class="field field--full">
-            <label for="client-service">Primary Service of Interest</label>
-            <select id="client-service" name="service" required>
-              <option value="General Consultation">General Consultation &amp; Profile Review</option>
-              <option value="Immigration Consultation (EB-1A / EB-2 NIW / Global Talent)">Immigration Consultation (EB-1A / EB-2 NIW / Global Talent)</option>
-              <option value="Professional Memberships (IEEE / BCS)">Professional Memberships (IEEE Senior / BCS Fellowship)</option>
-              <option value="Academic Publications">Academic Publications</option>
-              <option value="Awards and Recognition">Awards &amp; Recognition</option>
-              <option value="Peer Review Opportunities">Peer Review Opportunities</option>
-              <option value="Google Scholar and Journal Citations">Google Scholar &amp; Citations</option>
-              <option value="Media Publications">Media Publications</option>
-              <option value="Patent Support">Patent Support</option>
-              <option value="GitHub Project Promotion">GitHub Project Promotion</option>
-            </select>
-          </div>
-          <div class="field field--full">
-            <label for="client-role">Current Role &amp; Field</label>
-            <input id="client-role" name="role" type="text" placeholder="e.g., Senior Engineer, Academic Researcher, Founder" />
-          </div>
-          <div class="field field--full">
-            <label for="client-notes">Achievements, Career Ambitions &amp; Objectives</label>
-            <textarea id="client-notes" name="notes" required placeholder="Share your target timeline, visa pathway, publication goals, or portfolio priorities..."></textarea>
-          </div>
-        </div>
-        <button type="submit" class="modal-submit">Prepare Consultation Request</button>
-      </form>
-
-      <div class="modal-success" id="consult-success">
-        <div class="success-box">
-          <div class="success-title">Consultation Brief Ready</div>
-          <p class="success-text" id="success-preview"></p>
-        </div>
-        <div class="success-actions">
-          <a href="#" class="btn-wa" id="wa-send-link" target="_blank" rel="noopener noreferrer">
-            <span>Continue on WhatsApp ↗</span>
-          </a>
-          <button type="button" class="btn-copy-summary" id="copy-summary-btn">Copy Brief</button>
-          <button type="button" class="btn-copy-summary" id="reset-form-btn">Edit</button>
-        </div>
-      </div>
-    </div>
-  </div>
 
   <script>
     (function () {
@@ -2500,7 +2489,7 @@
         requestAnimationFrame(step);
       }
 
-      /* 3. Statement Word-by-Word Scroll Fill */
+      /* 3. Statement Word-by-Word Scroll Fill (Slate-Navy -> Crisp Ivory) */
       const statementEl = document.querySelector("[data-fill-statement]");
       let wordSpans = [];
 
@@ -2512,7 +2501,7 @@
           const span = document.createElement("span");
           span.className = "word";
           span.textContent = word + (idx < words.length - 1 ? " " : "");
-          if (!reducedMotion) span.style.color = "rgb(111, 111, 111)";
+          if (!reducedMotion) span.style.color = "rgb(104, 128, 166)";
           statementEl.appendChild(span);
           return span;
         });
@@ -2523,12 +2512,14 @@
         const total = wordSpans.length;
         const softEdge = 3;
         const head = progress * (total + softEdge);
-        const base = 111;
-        const peak = 244;
+        const r0 = 104, g0 = 128, b0 = 166;
+        const r1 = 245, g1 = 247, b1 = 251;
         for (let i = 0; i < total; i++) {
           const local = Math.max(0, Math.min(1, (head - i) / softEdge));
-          const c = Math.round(base + (peak - base) * local);
-          wordSpans[i].style.color = "rgb(" + c + "," + c + "," + c + ")";
+          const r = Math.round(r0 + (r1 - r0) * local);
+          const g = Math.round(g0 + (g1 - g0) * local);
+          const b = Math.round(b0 + (b1 - b0) * local);
+          wordSpans[i].style.color = "rgb(" + r + "," + g + "," + b + ")";
         }
       }
 
@@ -2671,44 +2662,33 @@
         });
       });
 
-      /* 8. Consultation Modal */
-      const modal = document.getElementById("consult-modal");
-      const closeModalBtn = document.getElementById("close-modal-btn");
+      /* 8. Pre-select Service & Focus Visible Contact Form */
       const consultForm = document.getElementById("consult-form");
       const consultSuccess = document.getElementById("consult-success");
       const serviceSelect = document.getElementById("client-service");
+      const nameInput = document.getElementById("client-name");
       const successPreview = document.getElementById("success-preview");
       const waSendLink = document.getElementById("wa-send-link");
       const copySummaryBtn = document.getElementById("copy-summary-btn");
       const resetFormBtn = document.getElementById("reset-form-btn");
       let lastSummaryText = "";
 
-      function openModal(presetService) {
-        if (!modal) return;
-        if (presetService && serviceSelect) {
-          const match = Array.from(serviceSelect.options).find((o) => o.value === presetService);
-          if (match) serviceSelect.value = presetService;
-        }
-        consultForm.classList.remove("is-hidden");
-        consultSuccess.classList.remove("is-visible");
-        modal.classList.add("is-open");
-        modal.setAttribute("aria-hidden", "false");
-        const nameInput = document.getElementById("client-name");
-        if (nameInput) setTimeout(() => nameInput.focus(), 60);
-      }
-
-      function closeModal() {
-        if (!modal) return;
-        modal.classList.remove("is-open");
-        modal.setAttribute("aria-hidden", "true");
-      }
-
-      document.querySelectorAll("[data-open-modal]").forEach((trigger) => {
-        trigger.addEventListener("click", () => openModal(trigger.dataset.openModal));
+      document.querySelectorAll("[data-select-service]").forEach((trigger) => {
+        trigger.addEventListener("click", () => {
+          const preset = trigger.dataset.selectService;
+          if (preset && serviceSelect) {
+            const match = Array.from(serviceSelect.options).find((o) => o.value === preset);
+            if (match) serviceSelect.value = preset;
+          }
+          if (consultForm && consultSuccess) {
+            consultForm.classList.remove("is-hidden");
+            consultSuccess.classList.remove("is-visible");
+          }
+          if (nameInput) {
+            setTimeout(() => nameInput.focus({ preventScroll: true }), 450);
+          }
+        });
       });
-      if (closeModalBtn) closeModalBtn.addEventListener("click", closeModal);
-      if (modal) modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
-      document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
 
       if (consultForm) {
         consultForm.addEventListener("submit", (e) => {
